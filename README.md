@@ -19,7 +19,7 @@ O **Gastei** é uma fintech de gestão financeira pessoal integrada ao WhatsApp.
 1. Clone o repositório:
    
    ```bash
-   git clone https://github.com/SEU_USUARIO/gastei-dashboard.git
+   git clone https://github.com/isacarrasco/gastei-dashboard.git
    ```
 
 2. Abra o arquivo `index.html` diretamente no navegador, não é necessário nenhum servidor ou instalação.
