@@ -1,0 +1,89 @@
+/* ========================================
+   Gastei – Dashboard Styles
+   Complementa o Tailwind CSS
+======================================== */
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #161b22;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3347;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a63;
+}
+
+/* Nav items */
+.nav-item {
+  color: #8b949e;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.nav-item:hover {
+  background-color: #1c2230;
+  color: #e6edf3;
+}
+.nav-item.active {
+  background-color: rgba(0, 229, 160, 0.1);
+  color: #00e5a0;
+  border-left: 2px solid #00e5a0;
+}
+
+/* Card hover lift */
+.card-summary {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-summary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Chart wrapper */
+.chart-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Sidebar transition (mobile) */
+.sidebar {
+  transition: transform 0.2s ease;
+}
+
+/* ========================================
+   Responsividade Mobile
+======================================== */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .card-summary {
+    padding: 0.875rem;
+  }
+
+  .chart-wrapper svg {
+    min-height: 120px;
+  }
+}
+
+/* Foco acessível */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #00e5a0;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card-summary,
+  .nav-item,
+  .sidebar {
+    transition: none;
+  }
+}

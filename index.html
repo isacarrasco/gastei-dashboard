@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gastei – Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg:       '#0d1117',
+            surface:  '#161b22',
+            card:     '#1c2230',
+            border:   '#2a3347',
+            green:    '#00e5a0',
+            greenDim: '#00b87a',
+            yellow:   '#f5a623',
+            red:      '#f05050',
+            textMain: '#e6edf3',
+            textSub:  '#8b949e',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body class="bg-bg text-textMain font-sans min-h-screen flex flex-col">
+
+  <!-- TOP NAV (mobile only) -->
+  <header class="md:hidden flex items-center justify-between px-4 py-3 bg-surface border-b border-border">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-full bg-green flex items-center justify-center text-bg text-xs font-bold">G</div>
+      <span class="font-semibold text-sm">Gastei</span>
+    </div>
+    <button id="menuBtn" class="text-textSub hover:text-textMain">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar hidden md:flex flex-col w-56 bg-surface border-r border-border shrink-0">
+      <!-- Logo -->
+      <div class="flex items-center gap-2 px-4 py-5 border-b border-border">
+        <div class="w-8 h-8 rounded-full bg-green flex items-center justify-center text-bg font-bold text-sm">G</div>
+        <div>
+          <p class="font-semibold text-sm leading-tight">Gastei</p>
+          <p class="text-textSub text-xs">Assistente inteligente</p>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex-1 px-3 py-4 space-y-1">
+        <p class="text-textSub text-xs px-2 mb-2 uppercase tracking-wider">Menu Principal</p>
+        <a href="#" class="nav-item active flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Registrar Gasto
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Transações
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5l6 6v11a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>
+          Por Categoria
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Limites
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded-lg text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          Gastei Bot
+        </a>
+      </nav>
+
+      <!-- Alert badge -->
+      <div class="px-3 py-3 border-t border-border">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-red/10 border border-red/20">
+          <svg class="w-4 h-4 text-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <div>
+            <p class="text-xs text-red font-medium">2 alertas ativos</p>
+            <p class="text-xs text-textSub">Limite de Alimentação</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- User -->
+      <div class="flex items-center gap-2 px-4 py-4 border-t border-border">
+        <div class="w-7 h-7 rounded-full bg-green flex items-center justify-center text-bg text-xs font-bold shrink-0">IC</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-medium truncate">Isadora Carrasco</p>
+          <p class="text-xs text-textSub truncate">isadora@email.com</p>
+        </div>
+        <button class="text-textSub hover:text-textMain">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-6">
+
+      <!-- Page header -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <div>
+          <h1 class="text-xl font-semibold">Dashboard</h1>
+          <p class="text-textSub text-sm">Terça-feira, 18 de Junho de 2026</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-border text-sm text-textSub hover:text-textMain transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Junho 2026
+          </button>
+          <button class="p-1.5 rounded-lg bg-card border border-border text-textSub hover:text-textMain">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+
+        <!-- Total gasto -->
+        <div class="card-summary bg-card border border-border rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center">
+                <svg class="w-4 h-4 text-textSub" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red/10 text-red font-medium">↑ 6,3%</span>
+          </div>
+          <p class="text-textSub text-xs mb-1">TOTAL GASTO NO MÊS</p>
+          <p class="text-2xl font-bold">R$ 2.047<span class="text-sm font-normal text-textSub">,00</span></p>
+          <p class="text-textSub text-xs mt-1">Limite mensal: R$ 3.000,00</p>
+        </div>
+
+        <!-- Saldo disponível -->
+        <div class="card-summary bg-card border border-border rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-surface border border-border flex items-center justify-center">
+                <svg class="w-4 h-4 text-textSub" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-green/10 text-green font-medium">Disponível</span>
+          </div>
+          <p class="text-textSub text-xs mb-1">SALDO DISPONÍVEL</p>
+          <p class="text-2xl font-bold text-green">R$ 952<span class="text-sm font-normal text-green/60">,70</span></p>
+          <p class="text-textSub text-xs mt-1">31,8% do limite restante</p>
+        </div>
+
+        <!-- Alertas -->
+        <div class="card-summary bg-card border border-red/20 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-red/10 border border-red/20 flex items-center justify-center">
+                <svg class="w-4 h-4 text-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              </div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-red/10 text-red font-medium">2 Alertas</span>
+          </div>
+          <p class="text-textSub text-xs mb-1">ALERTAS DE LIMITE</p>
+          <p class="text-sm font-semibold text-red">Alimentação 87% usado</p>
+          <p class="text-textSub text-xs mt-1">Transporte 92% usado</p>
+        </div>
+
+      </div>
+
+      <!-- Chart + Transactions -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <!-- Chart -->
+        <div class="lg:col-span-2 bg-card border border-border rounded-xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-semibold text-sm">Gastos do Mês</h2>
+              <p class="text-textSub text-xs">Evolução diária de Junho / 2026</p>
+            </div>
+            <div class="flex gap-1">
+              <button class="px-3 py-1 text-xs rounded-lg bg-surface border border-border text-textSub hover:text-textMain">Semana</button>
+              <button class="px-3 py-1 text-xs rounded-lg bg-green text-bg font-medium">Mês</button>
+              <button class="px-3 py-1 text-xs rounded-lg bg-surface border border-border text-textSub hover:text-textMain">Ano</button>
+            </div>
+          </div>
+
+          <!-- SVG Chart -->
+          <div class="chart-wrapper">
+            <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" class="w-full" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00e5a0" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#00e5a0" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Y-axis labels -->
+              <text x="4" y="20" fill="#8b949e" font-size="9" font-family="Inter">R$500</text>
+              <text x="4" y="55" fill="#8b949e" font-size="9" font-family="Inter">R$400</text>
+              <text x="4" y="90" fill="#8b949e" font-size="9" font-family="Inter">R$300</text>
+              <text x="4" y="125" fill="#8b949e" font-size="9" font-family="Inter">R$200</text>
+              <!-- Grid lines -->
+              <line x1="38" y1="15" x2="598" y2="15" stroke="#2a3347" stroke-width="0.5"/>
+              <line x1="38" y1="50" x2="598" y2="50" stroke="#2a3347" stroke-width="0.5"/>
+              <line x1="38" y1="85" x2="598" y2="85" stroke="#2a3347" stroke-width="0.5"/>
+              <line x1="38" y1="120" x2="598" y2="120" stroke="#2a3347" stroke-width="0.5"/>
+              <!-- Area fill -->
+              <path d="M38,110 C70,105 100,95 130,88 C160,82 190,70 220,65 C250,60 280,75 310,72 C340,68 370,55 400,50 C430,46 460,60 490,55 C520,50 560,42 598,38 L598,150 L38,150 Z"
+                    fill="url(#chartGrad)"/>
+              <!-- Line -->
+              <path d="M38,110 C70,105 100,95 130,88 C160,82 190,70 220,65 C250,60 280,75 310,72 C340,68 370,55 400,50 C430,46 460,60 490,55 C520,50 560,42 598,38"
+                    fill="none" stroke="#00e5a0" stroke-width="2" stroke-linecap="round"/>
+              <!-- Dot highlight -->
+              <circle cx="400" cy="50" r="4" fill="#00e5a0"/>
+              <circle cx="400" cy="50" r="8" fill="#00e5a0" fill-opacity="0.2"/>
+              <!-- X-axis labels -->
+              <text x="38"  y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">01/06</text>
+              <text x="100" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">05/06</text>
+              <text x="160" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">08/06</text>
+              <text x="220" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">10/06</text>
+              <text x="280" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">12/06</text>
+              <text x="340" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">14/06</text>
+              <text x="400" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">16/06</text>
+              <text x="460" y="150" fill="#8b949e" font-size="9" font-family="Inter" text-anchor="middle">18/06</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Transactions -->
+        <div class="bg-card border border-border rounded-xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-semibold text-sm">Últimas Transações</h2>
+            <button class="text-green text-xs font-medium hover:text-greenDim flex items-center gap-1">
+              Ver todas
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+
+          <div class="space-y-3 flex-1">
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-yellow/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-5-9V7"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium truncate">Supermercado Extra</p>
+                <p class="text-xs text-textSub">Alimentação</p>
+              </div>
+              <span class="text-red text-sm font-semibold shrink-0">-R$ 127,90</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-green/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium truncate">Starbucks</p>
+                <p class="text-xs text-textSub">Alimentação</p>
+              </div>
+              <span class="text-red text-sm font-semibold shrink-0">-R$ 34,50</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium truncate">Combustível Shell</p>
+                <p class="text-xs text-textSub">Transporte</p>
+              </div>
+              <span class="text-red text-sm font-semibold shrink-0">-R$ 180,00</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium truncate">Aluguel</p>
+                <p class="text-xs text-textSub">Moradia</p>
+              </div>
+              <span class="text-red text-sm font-semibold shrink-0">-R$ 1.400,00</span>
+            </div>
+
+          </div>
+
+          <!-- Bot CTA -->
+          <div class="mt-4 p-3 rounded-lg bg-green/5 border border-green/20">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-5 h-5 rounded-full bg-green flex items-center justify-center">
+                <svg class="w-3 h-3 text-bg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+              </div>
+              <span class="text-green text-xs font-semibold">Gastei Bot</span>
+            </div>
+            <p class="text-textSub text-xs leading-relaxed">Registre gastos pelo WhatsApp. Envie uma mensagem!</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer label -->
+      <p class="text-textSub text-xs text-center mt-6">Resumo financeiro do mês</p>
+
+    </main>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('flex');
+      sidebar.classList.toggle('fixed');
+      sidebar.classList.toggle('inset-y-0');
+      sidebar.classList.toggle('left-0');
+      sidebar.classList.toggle('z-50');
+    });
+  </script>
+
+</body>
+</html>
